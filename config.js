@@ -24,12 +24,12 @@ window.SITE_CONFIG = {
   social: {
     instagram: "https://www.instagram.com/chacabanabarber/",
     tiktok: "https://www.tiktok.com/@chacabana.barbers",
-    facebook: ""
+    facebook: "https://www.facebook.com/chacabanabarbers/"
   },
   /* Tarjetas de la sección "Síguenos" (red, link, handle y subtítulo) */
   socialProfiles: [
     { network: "instagram", url: "https://www.instagram.com/chacabanabarber/", handle: "@chacabanabarber", sub: "Eisenhauer Rd" },
-    { network: "instagram", url: "https://www.instagram.com/chacabanabarbershop2/", handle: "@chacabanabarbershop2", sub: "Schaefer Rd" },
+    { network: "facebook", url: "https://www.facebook.com/chacabanabarbers/", handle: "Chacabana Barber Shop", sub: "Facebook" },
     { network: "tiktok", url: "https://www.tiktok.com/@chacabana.barbers", handle: "@chacabana.barbers", sub: "TikTok" }
   ],
   /* Reseñas de Google vía Places API (a través de /api/reviews).
@@ -74,9 +74,9 @@ window.SITE_CONFIG = {
       mapQuery: "5002 Eisenhauer Rd, San Antonio, TX 78218",
       /* Horario semanal (formato 24h). null = cerrado ese día */
       hours: {
-        mon: ["09:00", "19:30"], tue: ["09:00", "19:30"], wed: ["09:00", "19:30"],
-        thu: ["09:00", "19:30"], fri: ["09:00", "19:30"], sat: ["09:00", "19:30"],
-        sun: ["10:00", "17:00"]
+        mon: ["08:00", "22:00"], tue: ["08:00", "22:00"], wed: ["08:00", "22:00"],
+        thu: ["08:00", "22:00"], fri: ["08:00", "22:00"], sat: ["08:00", "22:00"],
+        sun: ["08:00", "22:00"]
       }
     },
     {
@@ -84,8 +84,6 @@ window.SITE_CONFIG = {
       name: "Schaefer Rd",
       image: "images/gallery/full/gallery-07.webp",
       placeId: "ChIJjbWYgNbtXIYRx1GVxrRM7NU",
-      instagram: "https://www.instagram.com/chacabanabarbershop2/",
-      instagramHandle: "@chacabanabarbershop2",
       street: "9204 Schaefer Rd",
       city: "Converse",
       state: "TX",
@@ -95,9 +93,9 @@ window.SITE_CONFIG = {
       maps: "https://maps.app.goo.gl/WspSJKDveiJwfCVL9",
       mapQuery: "9204 Schaefer Rd, Converse, TX 78109",
       hours: {
-        mon: ["09:00", "19:30"], tue: ["09:00", "19:30"], wed: ["09:00", "19:30"],
-        thu: ["09:00", "19:30"], fri: ["09:00", "19:30"], sat: ["09:00", "19:30"],
-        sun: ["10:00", "17:00"]
+        mon: ["09:00", "22:00"], tue: ["09:00", "22:00"], wed: ["09:00", "22:00"],
+        thu: ["09:00", "22:00"], fri: ["09:00", "22:00"], sat: ["09:00", "22:00"],
+        sun: ["09:00", "22:00"]
       }
     }
   ],
@@ -128,18 +126,20 @@ window.SITE_CONFIG = {
   /* ---------- Barberos (opcional) ---------- */
   barbers: ["Barbero 1", "Barbero 2"],
 
-  /* ---------- Reseñas de Google (reemplaza por REALES) ---------- */
-  rating: { value: 4.9, count: 120 },
+  /* ---------- Reseñas de Google (REALES, tomadas de Google Maps, nov 2026) ----------
+     Calificación combinada de las 2 sucursales: 4.4★ (466 + 37 reseñas).
+     Si se configura GOOGLE_PLACES_KEY, /api/reviews las reemplaza por datos en vivo. */
+  rating: { value: 4.4, count: 503 },
   reviews: [
-    { author: "Alexis R.", rating: 5, date: "Hace 2 semanas",
-      text: { es: "El mejor fade que me han hecho en San Antonio. Súper atentos.",
-              en: "The best fade I've had in San Antonio. Super attentive." } },
-    { author: "Marcus T.", rating: 5, date: "Hace 1 mes",
-      text: { es: "Ambiente bien chido y cortes precisos. Ya es mi barbería fija.",
-              en: "Great vibe and precise cuts. This is my go-to barbershop now." } },
-    { author: "Daniela G.", rating: 5, date: "Hace 1 mes",
-      text: { es: "Llevé a mi hijo y quedó encantado. Muy buena atención.",
-              en: "I took my son and he loved it. Excellent service." } }
+    { author: "Nathan V.", rating: 5, date: "Eisenhauer Rd",
+      text: { es: "Chico siempre hace un trabajo increíble. Todos los barberos son excelentes y hay buena energía.",
+              en: "Chico always doing amazing work. All great barbers and good energy." } },
+    { author: "Alex R.", rating: 5, date: "Schaefer Rd",
+      text: { es: "Eddy fue mi barbero: mid fade y tijera arriba. Voy a volver y lo recomiendo a todos.",
+              en: "Eddy was my barber, got a mid fade and scissors trim up top. I'll be back and recommend this place to everyone." } },
+    { author: "James E.", rating: 5, date: "Schaefer Rd",
+      text: { es: "Mi hijo es exigente con su pelo y salió sonriendo. Buen precio y un gran corte.",
+              en: "My kid is picky with his hair and he walked out smiling. Price wasn't expensive at all and it was a great haircut." } }
   ],
 
   /* CTA de reseña: mensaje que se envía al cliente tras el corte (idea de automatización) */
