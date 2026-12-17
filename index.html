@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="es" data-lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#081324" />
 
   <title>Chacabana Barber Shop | Barbería en San Antonio, TX</title>
-  <meta name="description" content="Chacabana Barber Shop — El mejor corte y estilo fresco en San Antonio, TX. 2 sucursales: Eisenhauer Rd y Schaefer Rd. Cortes, fades, barba y toalla caliente. Agenda por WhatsApp." />
-  <meta name="keywords" content="barber shop San Antonio, barbería San Antonio TX, haircut San Antonio, fade, beard trim, Eisenhauer Rd, Schaefer Rd, Chacabana Barber" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://chacabana-barber.pages.dev/" />
+  <meta name="description" content="Barbería latina en San Antonio, TX con 2 sucursales: Eisenhauer Rd y Schaefer Rd (Converse). Cortes, fades, barba y VIP desde $40. Abierto todos los días. Agenda por WhatsApp." />
+  <meta name="keywords" content="barber shop San Antonio, barbería San Antonio TX, barbería cerca de mí, haircut San Antonio, fade San Antonio, corte de barba San Antonio, corte de niños, barbería latina, 78218, Eisenhauer Rd, Schaefer Rd, Converse TX, Chacabana Barber Shop" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://chacabanabarbershop.com/" />
+  <meta name="geo.region" content="US-TX" />
+  <meta name="geo.placename" content="San Antonio, TX" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23081324'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23ff4d5e' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preload" as="image" href="images/hero.webp" fetchpriority="high" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Chacabana Barber" />
@@ -19,21 +22,37 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
 
   <!-- Open Graph / Redes -->
-  <meta property="og:type" content="business.business" />
-  <meta property="og:title" content="Chacabana Barber Shop | San Antonio, TX" />
-  <meta property="og:description" content="El mejor corte y estilo fresco en San Antonio, TX. 2 sucursales. Agenda por WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Chacabana Barber Shop" />
+  <meta property="og:title" content="Chacabana Barber Shop | Barbería en San Antonio, TX" />
+  <meta property="og:description" content="Barbería latina con 2 sucursales en San Antonio y Converse, TX. Cortes, fades, barba y servicio VIP desde $40. Abierto todos los días. Agenda por WhatsApp." />
+  <meta property="og:url" content="https://chacabanabarbershop.com/" />
+  <meta property="og:image" content="https://chacabanabarbershop.com/images/og-chacabana.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Chacabana Barber Shop — barbería en San Antonio, TX" />
   <meta property="og:locale" content="es_US" />
   <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chacabana Barber Shop | San Antonio, TX" />
+  <meta name="twitter:description" content="Cortes, fades, barba y VIP en 2 sucursales de San Antonio y Converse, TX." />
+  <meta name="twitter:image" content="https://chacabanabarbershop.com/images/og-chacabana.jpg" />
 
   <!-- SEO Local: Datos estructurados de las 2 sucursales -->
   <script type="application/ld+json" id="ldLocal">
   {
     "@context": "https://schema.org",
     "@type": "HairSalon",
+    "@id": "https://chacabanabarbershop.com/#business",
     "name": "Chacabana Barber Shop",
-    "image": "https://chacabana-barber.pages.dev/icons/icon-512.png",
-    "url": "https://chacabana-barber.pages.dev/",
-    "priceRange": "$$",
+    "alternateName": "Chacabana Barber Shop San Antonio",
+    "description": "Barbería latina en San Antonio y Converse, TX. Cortes, fades, barba y servicio VIP en dos sucursales.",
+    "image": "https://chacabanabarbershop.com/images/og-chacabana.jpg",
+    "logo": "https://chacabanabarbershop.com/icons/icon-512.png",
+    "url": "https://chacabanabarbershop.com/",
+    "telephone": "+12104735328",
+    "priceRange": "$",
+    "currenciesAccepted": "USD",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "5002 Eisenhauer Rd",
@@ -42,23 +61,81 @@
       "postalCode": "78218",
       "addressCountry": "US"
     },
-    "areaServed": "San Antonio & Converse, TX",
+    "geo": { "@type": "GeoCoordinates", "latitude": 29.4961439, "longitude": -98.387513 },
+    "hasMap": "https://maps.app.goo.gl/Dxy3XJ55s1uHZmcH8",
+    "areaServed": ["San Antonio", "Converse", "Live Oak", "Universal City", "Kirby", "Windcrest", "Northeast San Antonio"],
+    "sameAs": [
+      "https://www.instagram.com/chacabanabarber/",
+      "https://www.facebook.com/chacabanabarbers/",
+      "https://www.tiktok.com/@chacabana.barbers",
+      "https://maps.app.goo.gl/Dxy3XJ55s1uHZmcH8",
+      "https://maps.app.goo.gl/WspSJKDveiJwfCVL9"
+    ],
     "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.4", "reviewCount": "503" },
+    "review": [
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "Nathan V." },
+        "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
+        "reviewBody": "Chico siempre hace un trabajo increíble. Todos los barberos son excelentes y hay buena energía."
+      },
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "Alex R." },
+        "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
+        "reviewBody": "Eddy fue mi barbero: mid fade y tijera arriba. Voy a volver y lo recomiendo a todos."
+      },
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "James E." },
+        "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
+        "reviewBody": "Mi hijo es exigente con su pelo y salió sonriendo. Buen precio y un gran corte."
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Chacabana Barber Shop — Servicios y precios",
+      "itemListElement": [
+        { "@type": "Offer", "price": 40, "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "Corte" } },
+        { "@type": "Offer", "price": 45, "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "Corte y Barba" } },
+        { "@type": "Offer", "price": 35, "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "Corte de Niños" } },
+        { "@type": "Offer", "price": 10, "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "Cera" } },
+        { "@type": "Offer", "price": 60, "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "Servicio VIP" } },
+        { "@type": "Offer", "price": 5, "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "Masajes" } },
+        { "@type": "Offer", "price": 5, "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "Cejas" } },
+        { "@type": "Offer", "price": 15, "priceCurrency": "USD", "itemOffered": { "@type": "Service", "name": "Máscara Facial" } }
+      ]
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "08:00", "closes": "22:00" }
+    ],
     "department": [
       {
         "@type": "HairSalon",
+        "@id": "https://chacabanabarbershop.com/#eisenhauer",
         "name": "Chacabana Barber Shop - Eisenhauer Rd",
-        "telephone": "+1-210-473-5328",
+        "url": "https://chacabanabarbershop.com/#sucursales",
+        "telephone": "+12104735328",
+        "priceRange": "$",
+        "image": "https://chacabanabarbershop.com/images/gallery/full/gallery-01.webp",
         "address": { "@type": "PostalAddress", "streetAddress": "5002 Eisenhauer Rd", "addressLocality": "San Antonio", "addressRegion": "TX", "postalCode": "78218", "addressCountry": "US" },
+        "geo": { "@type": "GeoCoordinates", "latitude": 29.4961439, "longitude": -98.387513 },
+        "hasMap": "https://maps.app.goo.gl/Dxy3XJ55s1uHZmcH8",
         "openingHoursSpecification": [
           { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "08:00", "closes": "22:00" }
         ]
       },
       {
         "@type": "HairSalon",
+        "@id": "https://chacabanabarbershop.com/#schaefer",
         "name": "Chacabana Barber Shop - Schaefer Rd",
-        "telephone": "+1-210-473-5328",
+        "url": "https://chacabanabarbershop.com/converse",
+        "telephone": "+12104735328",
+        "priceRange": "$",
+        "image": "https://chacabanabarbershop.com/images/gallery/full/gallery-07.webp",
         "address": { "@type": "PostalAddress", "streetAddress": "9204 Schaefer Rd", "addressLocality": "Converse", "addressRegion": "TX", "postalCode": "78109", "addressCountry": "US" },
+        "geo": { "@type": "GeoCoordinates", "latitude": 29.505439, "longitude": -98.3062809 },
+        "hasMap": "https://maps.app.goo.gl/WspSJKDveiJwfCVL9",
         "openingHoursSpecification": [
           { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "22:00" }
         ]
@@ -67,7 +144,23 @@
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <!-- FAQ estructurada (coincide con la sección visible #faq) -->
+  <script type="application/ld+json" id="ldFaq">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "¿Dónde están las dos sucursales?", "acceptedAnswer": { "@type": "Answer", "text": "En 5002 Eisenhauer Rd, San Antonio, TX 78218, y en 9204 Schaefer Rd, Converse, TX 78109. Ambas atienden a clientes de San Antonio y zonas cercanas." } },
+      { "@type": "Question", "name": "¿Cuál es el horario de atención?", "acceptedAnswer": { "@type": "Answer", "text": "Eisenhauer Rd abre todos los días de 8:00 AM a 10:00 PM. Schaefer Rd en Converse abre todos los días de 9:00 AM a 10:00 PM." } },
+      { "@type": "Question", "name": "¿Aceptan clientes sin cita?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Puedes llegar sin cita o apartar tu lugar enviándonos un mensaje por WhatsApp." } },
+      { "@type": "Question", "name": "¿Qué servicios y precios tienen?", "acceptedAnswer": { "@type": "Answer", "text": "Corte $40, corte y barba $45, corte de niños $35, servicio VIP $60, cera $10, masajes $5, cejas $5 y máscara facial $15." } },
+      { "@type": "Question", "name": "¿Hablan español?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. La atención es bilingüe en español e inglés en nuestras dos sucursales." } },
+      { "@type": "Question", "name": "¿Hacen cortes para niños?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, el corte de niños cuesta $35. También ofrecemos servicios adicionales como cejas, cera y máscara facial." } }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <a class="skip-link" href="#servicios" data-i18n="skip">Saltar al contenido</a>
@@ -165,7 +258,6 @@
           <article class="service-card">
             <div class="service-head"><h3>Corte</h3><span class="service-price">$40</span></div>
             <p class="service-desc">Corte clásico, fade o taper.</p>
-            <span class="service-time">⏱ 30 min</span>
           </article>
           <article class="service-card">
             <div class="service-head"><h3>Corte y Barba</h3><span class="service-price">$45</span></div>
@@ -174,10 +266,9 @@
           <article class="service-card">
             <div class="service-head"><h3>Corte de Niños</h3><span class="service-price">$35</span></div>
             <p class="service-desc">Corte para niños.</p>
-            <span class="service-time">⏱ 25 min</span>
           </article>
           <article class="service-card"><div class="service-head"><h3>Cera</h3><span class="service-price">$10</span></div><p class="service-desc">Servicio de cera.</p></article>
-          <article class="service-card service-card--featured"><span class="service-tag">MÁS PEDIDO</span><div class="service-head"><h3>Servicio VIP</h3><span class="service-price">$60</span></div><p class="service-desc">Corte + barba + máscara facial. La experiencia completa.</p><span class="service-time">⏱ 60 min</span></article>
+          <article class="service-card service-card--featured"><span class="service-tag">MÁS PEDIDO</span><div class="service-head"><h3>Servicio VIP</h3><span class="service-price">$60</span></div><p class="service-desc">Corte + barba + máscara facial. La experiencia completa.</p></article>
           <article class="service-card"><div class="service-head"><h3>Masajes</h3><span class="service-price">$5</span></div><p class="service-desc">Servicio de masaje.</p></article>
           <article class="service-card"><div class="service-head"><h3>Cejas</h3><span class="service-price">$5</span></div><p class="service-desc">Arreglo de cejas.</p></article>
           <article class="service-card"><div class="service-head"><h3>Máscara Facial</h3><span class="service-price">$15</span></div><p class="service-desc">Tratamiento con máscara facial.</p></article>
@@ -318,6 +409,43 @@
       </div>
     </section>
 
+    <!-- ================= PREGUNTAS FRECUENTES ================= -->
+    <section class="section" id="faq">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-kicker" data-i18n="faq.kicker">PREGUNTAS FRECUENTES</span>
+          <h2 class="section-title" data-i18n="faq.title">Todo sobre Chacabana Barber Shop</h2>
+          <p class="section-lead" data-i18n="faq.lead">Horarios, precios, ubicaciones y servicios antes de venir.</p>
+        </header>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faq.q1">¿Dónde están las dos sucursales?</summary>
+            <p data-i18n="faq.a1">En 5002 Eisenhauer Rd, San Antonio, TX 78218, y en 9204 Schaefer Rd, Converse, TX 78109. Ambas atienden a clientes de San Antonio y zonas cercanas.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">¿Cuál es el horario de atención?</summary>
+            <p data-i18n="faq.a2">Eisenhauer Rd abre todos los días de 8:00 AM a 10:00 PM. Schaefer Rd en Converse abre todos los días de 9:00 AM a 10:00 PM.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">¿Aceptan clientes sin cita?</summary>
+            <p data-i18n="faq.a3">Sí. Puedes llegar sin cita o apartar tu lugar enviándonos un mensaje por WhatsApp.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">¿Qué servicios y precios tienen?</summary>
+            <p data-i18n="faq.a4">Corte $40, corte y barba $45, corte de niños $35, servicio VIP $60, cera $10, masajes $5, cejas $5 y máscara facial $15.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q5">¿Hablan español?</summary>
+            <p data-i18n="faq.a5">Sí. La atención es bilingüe en español e inglés en nuestras dos sucursales.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q6">¿Hacen cortes para niños?</summary>
+            <p data-i18n="faq.a6">Sí, el corte de niños cuesta $35. También ofrecemos servicios adicionales como cejas, cera y máscara facial.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= SÍGUENOS / REDES ================= -->
     <section class="section social-section" id="redes">
       <div class="container">
@@ -335,9 +463,9 @@
       <div class="container book-inner">
         <div class="book-copy">
           <h2 data-i18n="book.title">¿Listo para tu próximo corte?</h2>
-          <p data-i18n="book.lead">Completa tus datos y confirma tu cita directo por WhatsApp. Rápido, fácil y sin esperas.</p>
+          <p data-i18n="book.lead">Completa tus datos y envía tu solicitud por WhatsApp. Te responderemos para confirmar disponibilidad.</p>
           <ul class="book-points">
-            <li data-i18n="book.point1">✅ Confirmación inmediata</li>
+            <li data-i18n="book.point1">✅ Solicitud rápida por WhatsApp</li>
             <li data-i18n="book.point2">✅ Elige tu sucursal y servicio</li>
             <li data-i18n="book.point3">✅ Sin llamadas ni apps complicadas</li>
           </ul>
@@ -370,7 +498,7 @@
       </div>
 
       <div class="footer-contact">
-        <h4 data-i18n="footer.branches">Sucursales</h4>
+        <h3 data-i18n="footer.branches">Sucursales</h3>
         <p data-branch-footer="eisenhauer"></p>
         <p data-branch-footer="schaefer"></p>
         <p class="footer-phone"><a href="#" data-phone-link>📞 <span data-phone-number></span></a></p>
@@ -452,7 +580,7 @@
     </div>
   </div>
 
-  <script src="config.js?v=13" defer></script>
-  <script src="app.js?v=13" defer></script>
+  <script src="config.js?v=14" defer></script>
+  <script src="app.js?v=14" defer></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://chacabana-barber.pages.dev/sitemap.xml
+Sitemap: https://chacabanabarbershop.com/sitemap.xml

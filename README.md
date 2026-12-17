@@ -2,7 +2,11 @@
 
 Landing page bilingüe (ES/EN) y optimizada para SEO local para **Chacabana Barber Shop**, barbería con 2 sucursales en San Antonio, TX (Eisenhauer Rd y Schaefer Rd).
 
-Sitio estático sin build step, listo para desplegar en **Cloudflare Pages**.
+Sitio estático sin build step, desplegado en **Cloudflare Pages**.
+
+- **Producción:** https://chacabanabarbershop.com
+- **Preview:** https://chacabana-barber.pages.dev
+- `www.chacabanabarbershop.com` redirige con 301 al dominio principal mediante `functions/_middleware.ts`.
 
 ## ✨ Características
 
@@ -11,7 +15,7 @@ Sitio estático sin build step, listo para desplegar en **Cloudflare Pages**.
 - **2 sucursales** con horario, botón de Google Maps y **mapa embebido**.
 - **Estado "Abierto / Cerrado" en vivo** por sucursal (zona horaria `America/Chicago`).
 - **Sección de reseñas de Google** y rating.
-- **SEO local**: JSON-LD (HairSalon) generado desde config, `sitemap.xml`, `robots.txt`, Open Graph.
+- **SEO local**: JSON-LD (HairSalon + departamentos por sucursal, ofertas con precios, reseñas y FAQPage), `sitemap.xml`, `robots.txt`, Open Graph/Twitter con imagen 1200×630, FAQ visible bilingüe y página de Converse.
 - **PWA instalable**: manifest + iconos.
 - **Rendimiento**: HTML5 semántico, CSS moderno y JS vanilla, sin dependencias.
 
@@ -21,6 +25,7 @@ Sitio estático sin build step, listo para desplegar en **Cloudflare Pages**.
 2. En Cloudflare Pages: **Create project → Connect to Git**.
 3. Build command: *(vacío)* · Output directory: `/`
 4. Deploy. Cada push a `main` publica automáticamente.
+5. Custom domains: `chacabanabarbershop.com` y `www.chacabanabarbershop.com` (el middleware redirige `www` al dominio raíz).
 
 ## 🛠️ Configuración
 
@@ -28,7 +33,7 @@ Edita **`config.js`** (único archivo necesario) para cambiar:
 
 - Número de WhatsApp, Instagram y links de reseñas.
 - Sucursales, direcciones, horarios y mapas.
-- Servicios, precios y duración.
+- Servicios y precios (sin duraciones en el catálogo).
 - Barberos, reseñas y rating.
 - Token de Cloudflare Web Analytics.
 

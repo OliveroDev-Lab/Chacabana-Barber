@@ -42,9 +42,23 @@
       "reviews.based": "reseñas en Google", "reviews.seeAll": "Ver todas las reseñas en Google",
       "status.open": "Abierto ahora", "status.closed": "Cerrado", "status.closesAt": "Cierra {t}", "status.opensAt": "Abre {t}",
       "book.title": "¿Listo para tu próximo corte?",
-      "book.lead": "Completa tus datos y confirma tu cita directo por WhatsApp. Rápido, fácil y sin esperas.",
-      "book.point1": "✅ Confirmación inmediata", "book.point2": "✅ Elige tu sucursal y servicio", "book.point3": "✅ Sin llamadas ni apps complicadas",
+      "book.lead": "Completa tus datos y envía tu solicitud por WhatsApp. Te responderemos para confirmar disponibilidad.",
+      "book.point1": "✅ Solicitud rápida por WhatsApp", "book.point2": "✅ Elige tu sucursal y servicio", "book.point3": "✅ Sin llamadas ni apps complicadas",
       "book.cta": "Agendar Cita por WhatsApp",
+      "faq.kicker": "PREGUNTAS FRECUENTES", "faq.title": "Todo sobre Chacabana Barber Shop",
+      "faq.lead": "Horarios, precios, ubicaciones y servicios antes de venir.",
+      "faq.q1": "¿Dónde están las dos sucursales?",
+      "faq.a1": "En 5002 Eisenhauer Rd, San Antonio, TX 78218, y en 9204 Schaefer Rd, Converse, TX 78109. Ambas atienden a clientes de San Antonio y zonas cercanas.",
+      "faq.q2": "¿Cuál es el horario de atención?",
+      "faq.a2": "Eisenhauer Rd abre todos los días de 8:00 AM a 10:00 PM. Schaefer Rd en Converse abre todos los días de 9:00 AM a 10:00 PM.",
+      "faq.q3": "¿Aceptan clientes sin cita?",
+      "faq.a3": "Sí. Puedes llegar sin cita o apartar tu lugar enviándonos un mensaje por WhatsApp.",
+      "faq.q4": "¿Qué servicios y precios tienen?",
+      "faq.a4": "Corte $40, corte y barba $45, corte de niños $35, servicio VIP $60, cera $10, masajes $5, cejas $5 y máscara facial $15.",
+      "faq.q5": "¿Hablan español?",
+      "faq.a5": "Sí. La atención es bilingüe en español e inglés en nuestras dos sucursales.",
+      "faq.q6": "¿Hacen cortes para niños?",
+      "faq.a6": "Sí, el corte de niños cuesta $35. También ofrecemos servicios adicionales como cejas, cera y máscara facial.",
       "footer.tagline": "El mejor corte y estilo fresco en San Antonio, TX. Precisión, sabor latino y comodidad.",
       "footer.reviews": "Basado en reseñas de Google",
       "footer.quote": "“Gran corte, gran precio y un ambiente acogedor.” — Reseña en Google",
@@ -59,13 +73,13 @@
       "svc.book": "Reservar",
       "footer.hoursValue": "Eisenhauer 8 AM–10 PM · Schaefer 9 AM–10 PM · Todos los días",
       "fab.book": "Agendar",
-      "form.title": "Agenda tu cita", "form.sub": "Completa los datos y te llevamos a WhatsApp con tu mensaje listo.",
+      "form.title": "Solicita tu cita", "form.sub": "Completa los datos y te llevamos a WhatsApp con tu solicitud lista.",
       "form.name": "Nombre del Cliente", "form.name.ph": "Tu nombre",
       "form.branch": "Sucursal", "form.service": "Servicio",
       "form.barber": "Barbero de preferencia", "form.optional": "(opcional)", "form.barber.any": "Cualquiera disponible",
       "form.date": "Fecha deseada", "form.time": "Hora aproximada",
       "form.notes": "Notas / Comentarios", "form.notes.ph": "Ej. referencia de diseño, alergias, etc.",
-      "form.submit": "Confirmar y Enviar a WhatsApp", "form.hint": "Se abrirá WhatsApp con tu mensaje listo para enviar.",
+      "form.submit": "Enviar solicitud a WhatsApp", "form.hint": "Se abrirá WhatsApp con tu solicitud lista para enviar.",
       "form.required": "Por favor completa los campos obligatorios."
     },
     en: {
@@ -98,9 +112,23 @@
       "reviews.based": "Google reviews", "reviews.seeAll": "See all reviews on Google",
       "status.open": "Open now", "status.closed": "Closed", "status.closesAt": "Closes {t}", "status.opensAt": "Opens {t}",
       "book.title": "Ready for your next cut?",
-      "book.lead": "Fill in your details and confirm your appointment straight through WhatsApp. Fast, easy and no waiting.",
-      "book.point1": "✅ Instant confirmation", "book.point2": "✅ Choose your location and service", "book.point3": "✅ No calls or complicated apps",
+      "book.lead": "Fill in your details and send your request on WhatsApp. We'll reply to confirm availability.",
+      "book.point1": "✅ Quick request on WhatsApp", "book.point2": "✅ Choose your location and service", "book.point3": "✅ No calls or complicated apps",
       "book.cta": "Book Appointment on WhatsApp",
+      "faq.kicker": "FREQUENTLY ASKED QUESTIONS", "faq.title": "Everything about Chacabana Barber Shop",
+      "faq.lead": "Hours, prices, locations and services before you come in.",
+      "faq.q1": "Where are your two locations?",
+      "faq.a1": "5002 Eisenhauer Rd, San Antonio, TX 78218 and 9204 Schaefer Rd, Converse, TX 78109. Both serve San Antonio and nearby communities.",
+      "faq.q2": "What are your hours?",
+      "faq.a2": "Eisenhauer Rd is open every day 8:00 AM–10:00 PM. Schaefer Rd in Converse is open every day 9:00 AM–10:00 PM.",
+      "faq.q3": "Do you take walk-ins?",
+      "faq.a3": "Yes. Walk in or message us on WhatsApp to request your spot.",
+      "faq.q4": "What services and prices do you offer?",
+      "faq.a4": "Haircut $40, haircut and beard $45, kids haircut $35, VIP service $60, wax $10, massage $5, eyebrow $5 and face mask $15.",
+      "faq.q5": "Do you speak Spanish?",
+      "faq.a5": "Yes. Service is bilingual in Spanish and English at both locations.",
+      "faq.q6": "Do you cut kids' hair?",
+      "faq.a6": "Yes, kids haircuts are $35. We also offer add-ons such as eyebrows, wax and face masks.",
       "footer.tagline": "San Antonio's premier barber experience. Precision, Latino flavor and comfort.",
       "footer.reviews": "Based on Google reviews",
       "footer.quote": "“Great haircut, great price, and welcoming atmosphere.” — Google review",
@@ -115,13 +143,13 @@
       "svc.book": "Book",
       "footer.hoursValue": "Eisenhauer 8 AM–10 PM · Schaefer 9 AM–10 PM · Every day",
       "fab.book": "Book",
-      "form.title": "Book your appointment", "form.sub": "Fill in your details and we'll take you to WhatsApp with your message ready.",
+      "form.title": "Request your appointment", "form.sub": "Fill in your details and we'll take you to WhatsApp with your request ready.",
       "form.name": "Client Name", "form.name.ph": "Your name",
       "form.branch": "Location", "form.service": "Service",
       "form.barber": "Preferred barber", "form.optional": "(optional)", "form.barber.any": "Anyone available",
       "form.date": "Preferred date", "form.time": "Approximate time",
       "form.notes": "Notes / Comments", "form.notes.ph": "E.g. style reference, allergies, etc.",
-      "form.submit": "Confirm & Send to WhatsApp", "form.hint": "WhatsApp will open with your message ready to send.",
+      "form.submit": "Send request on WhatsApp", "form.hint": "WhatsApp will open with your request ready to send.",
       "form.required": "Please fill in the required fields."
     }
   };
@@ -231,7 +259,9 @@
         a.href = b.instagram;
         a.innerHTML = SOCIAL_ICONS.instagram + '<span class="branch-ig-handle">' + (b.instagramHandle || "Instagram") + "</span>";
       } else {
-        a.closest(".branch-social").style.display = "none";
+        // Remove the empty anchor entirely (avoid uncrawlable links without href)
+        var wrap = a.closest(".branch-social");
+        if (wrap) wrap.remove(); else a.remove();
       }
     });
 
@@ -287,9 +317,10 @@
   function buildStructuredData() {
     var el = document.getElementById("ldLocal");
     if (!el || !cfg.branches) return;
+    var origin = location.origin;
     var dayMap = { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" };
     function hoursSpec(hours) {
-      return Object.keys(hours).map(function (d) {
+      return Object.keys(hours || {}).map(function (d) {
         var r = hours[d]; if (!r) return null;
         return {
           "@type": "OpeningHoursSpecification",
@@ -308,22 +339,80 @@
         addressCountry: "US"
       };
     }
+    function geo(b) {
+      return b && b.geo ? {
+        "@type": "GeoCoordinates", latitude: b.geo.lat, longitude: b.geo.lng
+      } : undefined;
+    }
+    function branchUrl(b) {
+      return b.id === "schaefer" ? origin + "/converse" : origin + "/#sucursales";
+    }
+    var socials = (cfg.socialProfiles || []).map(function (p) { return p.url; }).filter(Boolean);
+    var mapLinks = (cfg.branches || []).map(function (b) { return b.maps; }).filter(Boolean);
+    var sameAs = socials.concat(mapLinks);
+
+    /* Local offer catalog: all services with prices (USD) */
+    var offerCatalog = cfg.services && cfg.services.length ? {
+      "@type": "OfferCatalog",
+      name: cfg.businessName + " — Servicios / Services",
+      itemListElement: cfg.services.map(function (s) {
+        return {
+          "@type": "Offer",
+          price: s.price,
+          priceCurrency: "USD",
+          itemOffered: {
+            "@type": "Service",
+            name: s.name ? (s.name.es || s.name.en) : s.id
+          }
+        };
+      })
+    } : undefined;
+
+    var reviews = (cfg.reviews || []).map(function (r) {
+      return {
+        "@type": "Review",
+        author: { "@type": "Person", name: r.author },
+        reviewRating: { "@type": "Rating", ratingValue: r.rating || 5, bestRating: 5 },
+        reviewBody: reviewText(r)
+      };
+    });
+
     var ld = {
       "@context": "https://schema.org",
       "@type": "HairSalon",
+      "@id": origin + "/#business",
       name: cfg.businessName,
-      image: location.origin + "/icons/icon-512.png",
-      url: location.origin,
-      priceRange: "$$",
+      alternateName: "Chacabana Barber Shop San Antonio",
+      description: "Barbería latina en San Antonio y Converse, TX. Cortes, fades, barba y servicio VIP en dos sucursales.",
+      image: origin + "/images/og-chacabana.jpg",
+      logo: origin + "/icons/icon-512.png",
+      url: origin + "/",
+      telephone: cfg.phone ? "+" + cfg.phone : undefined,
+      priceRange: "$",
+      currenciesAccepted: "USD",
+      address: postal(main),
+      geo: geo(main),
+      hasMap: main.maps,
+      areaServed: ["San Antonio", "Converse", "Live Oak", "Universal City", "Kirby", "Windcrest", "Northeast San Antonio"],
+      sameAs: sameAs,
       aggregateRating: cfg.rating ? {
         "@type": "AggregateRating", ratingValue: String(cfg.rating.value), reviewCount: String(cfg.rating.count)
       } : undefined,
-      address: postal(main),
+      review: reviews.length ? reviews : undefined,
+      hasOfferCatalog: offerCatalog,
+      openingHoursSpecification: hoursSpec(main.hours),
       department: cfg.branches.map(function (b) {
         return {
-          "@type": "HairSalon", name: cfg.businessName + " - " + b.name,
-          telephone: b.phone || undefined,
+          "@type": "HairSalon",
+          "@id": origin + "/#" + b.id,
+          name: cfg.businessName + " - " + b.name,
+          url: branchUrl(b),
+          image: b.image ? origin + "/" + b.image : undefined,
+          telephone: cfg.phone ? "+" + cfg.phone : undefined,
+          priceRange: "$",
           address: postal(b),
+          geo: geo(b),
+          hasMap: b.maps,
           openingHoursSpecification: hoursSpec(b.hours)
         };
       })
@@ -406,7 +495,6 @@
         tag +
         '<div class="service-head"><h3></h3><span class="service-price"></span></div>' +
         '<p class="service-desc"></p>' +
-        (s.minutes ? '<span class="service-time">⏱ ' + s.minutes + " min</span>" : "") +
         '<button type="button" class="btn btn-outline service-book" data-booking-trigger data-service="' + s.id + '">' + t("svc.book") + "</button>";
       card.querySelector("h3").textContent = s.name[currentLang];
       card.querySelector(".service-price").textContent = "$" + Number(s.price).toFixed(0);
@@ -483,7 +571,7 @@
       a.href = p.url;
       a.target = "_blank";
       a.rel = "noopener";
-      a.setAttribute("aria-label", (p.network || "social") + " " + (p.handle || ""));
+      // Accessible name comes from the visible handle + network text (WCAG 2.5.3)
       a.innerHTML =
         '<span class="social-card-ico">' + (SOCIAL_ICONS[p.network] || "") + "</span>" +
         '<span class="social-card-body"><strong>' + (p.handle || "") + "</strong><small>" + (p.sub || p.network || "") + "</small></span>" +
@@ -583,7 +671,15 @@
   var formHint = document.querySelector(".form-hint");
   var lastFocused = null;
 
-  dateInput.min = new Date().toISOString().split("T")[0];
+  /* Minimum date = today in the business timezone (America/Chicago), not UTC */
+  function todayInTZ() {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+    return o.year + "-" + o.month + "-" + o.day;
+  }
+  dateInput.min = todayInTZ();
 
   function openModal(branch, service) {
     lastFocused = document.activeElement;

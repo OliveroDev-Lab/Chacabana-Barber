@@ -30,3 +30,7 @@
   Cache-Control: public, max-age=0, must-revalidate
 /*.webmanifest
   Cache-Control: public, max-age=0, must-revalidate
+
+# Video de portada: caché de un día (nombre estable, se revalida)
+/Chacabana-Intro.mp4
+  Cache-Control: public, max-age=86400, must-revalidate
