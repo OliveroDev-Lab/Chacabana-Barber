@@ -11,9 +11,18 @@
 # Entorno
 .env
 .env.*
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
 
 # Temporal
 node_modules/
+coverage/
+seed/.tmp-*.sql
+
+# Tests / OS
+*.test.log
 
 # Documentación interna (no subir)
 PROJECT.md

@@ -47,7 +47,7 @@ window.SITE_CONFIG = {
      Generado por tools/optimize_gallery.py (--hero y --hero-video) */
   hero: {
     image: "images/hero.webp",     // foto de portada (móvil y poster)
-    video: "videos/hero.mp4",      // video de fondo (solo desktop, sin audio)
+    video: "Chacabana-Intro.mp4",  // video de intro (solo desktop, silenciado)
     poster: "images/hero.webp"
   },
 
@@ -105,22 +105,38 @@ window.SITE_CONFIG = {
 
   /* ---------- Servicios (edita precios y duración) ---------- */
   services: [
-    { id: "regular", price: 25, minutes: 30,
-      name: { es: "Corte Regular", en: "Regular Haircut" },
-      desc: { es: "Corte clásico a tijera y máquina, lavado y peinado final.",
-              en: "Classic scissor and clipper cut, wash and final styling." } },
-    { id: "fade", price: 30, minutes: 40,
-      name: { es: "Fade & Taper", en: "Fade & Taper" },
-      desc: { es: "Skin Fade, Burst Fade o Taper Fade con degradado perfecto.",
-              en: "Skin Fade, Burst Fade or Taper Fade with a flawless blend." } },
-    { id: "vip", price: 45, minutes: 60, featured: true,
-      name: { es: "Combo Chacabana VIP", en: "Chacabana VIP Combo" },
-      desc: { es: "Corte + Barba + Mascarilla facial. La experiencia completa.",
-              en: "Haircut + Beard + Facial mask. The full experience." } },
-    { id: "kids", price: 20, minutes: 25,
-      name: { es: "Corte de Niños", en: "Kids Cut" },
-      desc: { es: "Paciencia y estilo para los más pequeños de la casa.",
-              en: "Patience and style for the little ones at home." } }
+    { id: "haircut", price: 40, minutes: 30,
+      name: { es: "Corte", en: "Haircut" },
+      desc: { es: "Corte clásico, fade o taper.",
+              en: "Classic haircut, fade or taper." } },
+    { id: "haircut-beard", price: 45, minutes: null,
+      name: { es: "Corte y Barba", en: "Haircut & Beard" },
+      desc: { es: "Corte de cabello y arreglo de barba.",
+              en: "Haircut and beard grooming." } },
+    { id: "kids", price: 35, minutes: 25,
+      name: { es: "Corte de Niños", en: "Kids Haircut" },
+      desc: { es: "Corte para niños.",
+              en: "Haircut for kids." } },
+    { id: "wax", price: 10, minutes: null,
+      name: { es: "Cera", en: "Wax" },
+      desc: { es: "Servicio de cera.",
+              en: "Wax service." } },
+    { id: "vip", price: 60, minutes: 60, featured: true,
+      name: { es: "Servicio VIP", en: "VIP Service" },
+      desc: { es: "Corte + barba + máscara facial. La experiencia completa.",
+              en: "Haircut + beard + face mask. The full experience." } },
+    { id: "massage", price: 5, minutes: null,
+      name: { es: "Masajes", en: "Massage" },
+      desc: { es: "Servicio de masaje.",
+              en: "Massage service." } },
+    { id: "eyebrow", price: 5, minutes: null,
+      name: { es: "Cejas", en: "Eyebrow" },
+      desc: { es: "Arreglo de cejas.",
+              en: "Eyebrow grooming." } },
+    { id: "face-mask", price: 15, minutes: null,
+      name: { es: "Máscara Facial", en: "Face Mask" },
+      desc: { es: "Tratamiento con máscara facial.",
+              en: "Face mask treatment." } }
   ],
 
   /* ---------- Barberos (opcional) ---------- */

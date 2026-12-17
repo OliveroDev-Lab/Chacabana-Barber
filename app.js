@@ -26,7 +26,7 @@
       "branch.directions": "Cómo llegar (Google Maps)", "branch.book": "Agendar en esta Sucursal",
       "hours.weekdays": "Lun – Sáb", "hours.sunday": "Domingo", "hours.daily": "Todos los días",
       "services.kicker": "MENÚ DE SERVICIOS", "services.title": "Servicios que te dejan listo",
-      "services.lead": "Tiempos estimados y resultados que hablan solos. Pregunta por precios en sucursal.",
+      "services.lead": "Servicios y precios claros para que elijas tu próximo estilo.",
       "svc.featured": "MÁS PEDIDO",
       "gallery.kicker": "GALERÍA", "gallery.title": "Nuestro trabajo habla por sí solo",
       "gallery.lead": "Cortes, barbas y transformaciones reales hechas en el sillón de Chacabana.",
@@ -82,7 +82,7 @@
       "branch.directions": "Get Directions (Google Maps)", "branch.book": "Book at this Location",
       "hours.weekdays": "Mon – Sat", "hours.sunday": "Sunday", "hours.daily": "Every day",
       "services.kicker": "SERVICE MENU", "services.title": "Services that get you sharp",
-      "services.lead": "Estimated times and results that speak for themselves. Ask about pricing in store.",
+      "services.lead": "Clear services and pricing to help you choose your next style.",
       "svc.featured": "MOST POPULAR",
       "gallery.kicker": "GALLERY", "gallery.title": "Our work speaks for itself",
       "gallery.lead": "Real cuts, beards and transformations made in the Chacabana chair.",
@@ -404,11 +404,12 @@
       var tag = s.featured ? '<span class="service-tag">' + t("svc.featured") + "</span>" : "";
       card.innerHTML =
         tag +
-        '<div class="service-head"><h3></h3></div>' +
+        '<div class="service-head"><h3></h3><span class="service-price"></span></div>' +
         '<p class="service-desc"></p>' +
-        '<span class="service-time">⏱ ' + s.minutes + " min</span>" +
+        (s.minutes ? '<span class="service-time">⏱ ' + s.minutes + " min</span>" : "") +
         '<button type="button" class="btn btn-outline service-book" data-booking-trigger data-service="' + s.id + '">' + t("svc.book") + "</button>";
       card.querySelector("h3").textContent = s.name[currentLang];
+      card.querySelector(".service-price").textContent = "$" + Number(s.price).toFixed(0);
       card.querySelector(".service-desc").textContent = s.desc[currentLang];
       grid.appendChild(card);
     });
