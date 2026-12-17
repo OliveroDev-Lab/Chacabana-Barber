@@ -384,7 +384,7 @@
       name: cfg.businessName,
       alternateName: "Chacabana Barber Shop San Antonio",
       description: "Barbería latina en San Antonio y Converse, TX. Cortes, fades, barba y servicio VIP en dos sucursales.",
-      image: origin + "/images/og-chacabana.jpg",
+      image: origin + "/images/og-chacabana-card.jpg",
       logo: origin + "/icons/icon-512.png",
       url: origin + "/",
       telephone: cfg.phone ? "+" + cfg.phone : undefined,
