@@ -23,14 +23,14 @@ window.SITE_CONFIG = {
      Deja "" en las que aún no tengas: no se muestran. */
   social: {
     instagram: "https://www.instagram.com/chacabanabarber/",
-    tiktok: "https://www.tiktok.com/@chacabana.barbers",
+    tiktok: "https://www.tiktok.com/@chacabanabarber",
     facebook: "https://www.facebook.com/chacabanabarbers/"
   },
   /* Tarjetas de la sección "Síguenos" (red, link, handle y subtítulo) */
   socialProfiles: [
     { network: "instagram", url: "https://www.instagram.com/chacabanabarber/", handle: "@chacabanabarber", sub: "Eisenhauer Rd" },
     { network: "facebook", url: "https://www.facebook.com/chacabanabarbers/", handle: "Chacabana Barber Shop", sub: "Facebook" },
-    { network: "tiktok", url: "https://www.tiktok.com/@chacabana.barbers", handle: "@chacabana.barbers", sub: "TikTok" }
+    { network: "tiktok", url: "https://www.tiktok.com/@chacabanabarber", handle: "@chacabanabarber", sub: "TikTok" }
   ],
   /* Reseñas de Google vía Places API (a través de /api/reviews).
      Si aún no hay llave configurada, la web usa las reseñas de abajo. */
