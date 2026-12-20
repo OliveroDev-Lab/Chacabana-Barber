@@ -200,21 +200,30 @@
      que se guardaba automáticamente en cada carga. */
   var LANG_KEY = "chacabana-lang-choice";
 
-  /* Detecta el idioma del navegador del visitante.
-     Recorre navigator.languages en orden de preferencia y devuelve
-     "es" o "en" para el primero que esté soportado. Fallback: "en". */
+  /* Idioma por defecto: dispositivo primero, navegador después.
+     Una web NO puede leer el idioma del sistema operativo directamente. Lo más
+     cercano es combinar varias señales:
+       1) ?lang=es|en en la URL (para enlaces compartidos y pruebas)
+       2) Intl (locale/formatos): en Safari y macOS/iOS/Android sigue el idioma
+          del DISPOSITIVO aunque el navegador esté en otro idioma
+       3) navigator.languages: lista de idiomas aceptados (Chrome suele incluir
+          ahí los idiomas del sistema aunque la interfaz del navegador esté en inglés)
+     Si cualquiera de esas señales indica español → español; si no → inglés. */
+  function langBase(x) { return String(x || "").toLowerCase().replace("_", "-").split("-")[0]; }
   function detectLang() {
-    var supported = ["es", "en"];
-    var prefs = [];
-    if (navigator.languages && navigator.languages.length) {
-      prefs = Array.prototype.slice.call(navigator.languages);
-    }
-    if (navigator.language) prefs.push(navigator.language);
-    if (navigator.userLanguage) prefs.push(navigator.userLanguage);
-    for (var i = 0; i < prefs.length; i++) {
-      var base = String(prefs[i] || "").toLowerCase().split("-")[0];
-      if (supported.indexOf(base) !== -1) return base;
-    }
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "es" || q === "en") return q;
+    } catch (e) {}
+    var device = [];
+    try { device.push(Intl.DateTimeFormat().resolvedOptions().locale); } catch (e) {}
+    try { device.push(new Intl.NumberFormat().resolvedOptions().locale); } catch (e) {}
+    var browser = [];
+    if (navigator.languages && navigator.languages.length) browser = Array.prototype.slice.call(navigator.languages);
+    if (navigator.language) browser.push(navigator.language);
+    if (navigator.userLanguage) browser.push(navigator.userLanguage);
+    var signals = device.concat(browser).map(langBase);
+    if (signals.indexOf("es") !== -1) return "es";
     return "en";
   }
 
