@@ -14,7 +14,8 @@
   <meta name="geo.placename" content="San Antonio, TX" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23081324'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23ff4d5e' font-family='Georgia'%3EC%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="preload" as="image" href="images/hero.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/hero-800.avif" type="image/avif" media="(max-width: 800px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/hero.avif" type="image/avif" media="(min-width: 801px)" fetchpriority="high" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Chacabana Barber" />
@@ -160,21 +161,53 @@
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      /* Por defecto: modo claro. Solo se usa el oscuro si el visitante lo eligió. */
+      var th = localStorage.getItem("chacabana-theme");
+      if (th !== "dark") th = "light";
+      document.documentElement.setAttribute("data-theme", th);
+      if (th === "light") { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = "#f3f6fc"; }
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
+  <!-- Iconos SVG (sprite) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+      <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8-8-2z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor" stroke="none"/></symbol>
+    </defs>
+  </svg>
+
   <a class="skip-link" href="#servicios" data-i18n="skip">Saltar al contenido</a>
 
   <!-- ================= HEADER / NAVBAR ================= -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Chacabana Barber Shop">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
-          <path d="M13 27l14-14M13 13l8.5 8.5M27 27l-8.5-8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="12.2" cy="27.8" r="2.1" fill="currentColor"/>
-          <circle cx="27.8" cy="27.8" r="2.1" fill="currentColor"/>
-        </svg>
+      <a href="#top" class="brand brand--badge" aria-label="Chacabana Barber Shop">
+        <img class="brand-badge" src="images/logo/badge-192.webp" alt="" width="52" height="52" decoding="async">
         <span class="brand-text">
           <strong>CHACABANA</strong>
           <small>BARBER SHOP</small>
@@ -182,14 +215,19 @@
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
-        <a href="#sucursales" data-i18n="nav.branches">Sucursales</a>
-        <a href="#servicios" data-i18n="nav.services">Servicios</a>
-        <a href="#galeria" data-i18n="nav.gallery">Galería</a>
+        <a href="#galeria" data-nav="galeria" data-i18n="nav.gallery">Galería</a>
+        <a href="#servicios" data-nav="servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#sucursales" data-nav="sucursales" data-i18n="nav.branches">Sucursales</a>
+        <a href="#resenas" data-nav="resenas" data-i18n="nav.reviews">Reseñas</a>
         <div class="nav-social" data-socials></div>
         <a href="#agendar" class="nav-cta" data-booking-trigger data-i18n="nav.book">Agendar Cita</a>
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Modo claro">
+          <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
         <div class="lang-toggle" role="group" aria-label="Language / Idioma">
           <button type="button" data-lang-btn="es" class="active" aria-pressed="true">ES</button>
           <span aria-hidden="true">|</span>
@@ -200,46 +238,75 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main>
     <!-- ================= HERO ================= -->
     <section class="hero" id="inicio">
       <div class="hero-media" aria-hidden="true">
-        <img class="hero-img" src="images/hero.webp" alt="" fetchpriority="high" decoding="async">
+        <picture>
+          <source media="(max-width: 800px)" srcset="images/hero-800.avif" type="image/avif">
+          <source media="(max-width: 800px)" srcset="images/hero-800.webp" type="image/webp">
+          <source srcset="images/hero.avif" type="image/avif">
+          <img class="hero-img" src="images/hero.webp" alt="" fetchpriority="high" decoding="async">
+        </picture>
         <video class="hero-video" data-hero-video muted loop playsinline preload="none" poster="images/hero.webp"></video>
       </div>
       <div class="hero-bg" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <p class="hero-eyebrow" data-i18n="hero.eyebrow">★ BARBERÍA LATINA · SAN ANTONIO, TX</p>
-        <span class="hero-status" data-hero-status aria-live="polite"></span>
-        <h1 class="hero-title" data-i18n="hero.title">El mejor corte y estilo fresco en San Antonio, TX</h1>
-        <p class="hero-subtitle" data-i18n="hero.subtitle">
-          Precisión, sabor latino y comodidad. Tu fade, tu barba y tu estilo en manos expertas — llega como quieras, sal como leyenda.
-        </p>
-        <div class="hero-cta">
-          <button type="button" class="btn btn-primary" data-booking-trigger>
-            <span aria-hidden="true">📅</span> <span data-i18n="hero.cta.book">Agendar Cita por WhatsApp</span>
-          </button>
-          <a href="#sucursales" class="btn btn-ghost">
-            <span aria-hidden="true">📍</span> <span data-i18n="hero.cta.locations">Ver Ubicaciones</span>
-          </a>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow" data-i18n="hero.eyebrow">★ BARBERÍA LATINA · SAN ANTONIO, TX</p>
+          <span class="hero-status" data-hero-status aria-live="polite"></span>
+          <h1 class="hero-title" data-i18n="hero.title">El mejor corte y estilo fresco en San Antonio, TX</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Precisión, sabor latino y comodidad. Tu fade, tu barba y tu estilo en manos expertas — llega como quieras, sal como leyenda.
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary btn-lg" data-booking-trigger>
+              <svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg> <span data-i18n="hero.cta.book">Agendar Cita por WhatsApp</span>
+            </button>
+            <a href="#galeria" class="btn btn-ghost btn-lg">
+              <svg class="ico" aria-hidden="true"><use href="#i-scissors"/></svg> <span data-i18n="hero.cta.gallery">Ver nuestro trabajo</span>
+            </a>
+          </div>
+          <p class="hero-note"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="hero.note">Aceptamos sin cita</span></p>
         </div>
-        <p class="hero-note" data-i18n="hero.note">Aceptamos sin cita</p>
+
+        <div class="hero-collage" aria-hidden="true">
+          <figure class="hc hc-1"><picture><source srcset="images/gallery/thumb/gallery-05.avif" type="image/avif"><img src="images/gallery/thumb/gallery-05.webp" alt="" width="525" height="700" loading="lazy" decoding="async"></picture></figure>
+          <figure class="hc hc-2"><picture><source srcset="images/gallery/thumb/gallery-03.avif" type="image/avif"><img src="images/gallery/thumb/gallery-03.webp" alt="" width="525" height="700" loading="lazy" decoding="async"></picture></figure>
+          <figure class="hc hc-3"><picture><source srcset="images/gallery/thumb/gallery-62.avif" type="image/avif"><img src="images/gallery/thumb/gallery-62.webp" alt="" width="525" height="700" loading="lazy" decoding="async"></picture></figure>
+          <div class="hc-badge"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><b data-rating-value>4.4</b><span data-i18n="trust.google">en Google</span></div>
+        </div>
+      </div>
+
+      <div class="container">
         <div class="hero-stats">
-          <div class="stat"><strong>4.4★</strong><span data-i18n="hero.stat.rating">Calificación Google</span></div>
-          <div class="stat"><strong>2</strong><span data-i18n="hero.stat.branches">Sucursales</span></div>
-          <div class="stat"><strong>+10K</strong><span data-i18n="hero.stat.clients">Cortes realizados</span></div>
+          <div class="stat"><strong data-count="4.4" data-decimals="1" data-suffix="★">4.4★</strong><span data-i18n="hero.stat.rating">Calificación Google</span></div>
+          <div class="stat"><strong data-count="2">2</strong><span data-i18n="hero.stat.branches">Sucursales</span></div>
+          <div class="stat"><strong data-count="10" data-prefix="+" data-suffix="K">+10K</strong><span data-i18n="hero.stat.clients">Cortes realizados</span></div>
         </div>
       </div>
     </section>
+
+    <!-- ================= TICKER ================= -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>FADE</span><span>TAPER</span><span>BARBA</span><span>VIP</span><span>KIDS</span><span>DISEÑOS</span><span>LATINO STYLE</span>
+        <span>FADE</span><span>TAPER</span><span>BARBA</span><span>VIP</span><span>KIDS</span><span>DISEÑOS</span><span>LATINO STYLE</span>
+        <span>FADE</span><span>TAPER</span><span>BARBA</span><span>VIP</span><span>KIDS</span><span>DISEÑOS</span><span>LATINO STYLE</span>
+        <span>FADE</span><span>TAPER</span><span>BARBA</span><span>VIP</span><span>KIDS</span><span>DISEÑOS</span><span>LATINO STYLE</span>
+      </div>
+    </div>
 
     <!-- ================= TRUST STRIP ================= -->
     <section class="trust-strip" id="confianza" aria-label="Trust">
       <div class="container trust-inner">
         <div class="trust-item"><span class="trust-stars" aria-hidden="true">★★★★★</span><span><b data-rating-value>4.4</b> <small data-i18n="trust.google">en Google</small></span></div>
-        <div class="trust-item"><span aria-hidden="true">📍</span><small data-i18n="trust.locations">2 sucursales</small></div>
-        <div class="trust-item"><span aria-hidden="true">🚶</span><small data-i18n="trust.walkins">Aceptamos sin cita</small></div>
+        <div class="trust-item"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><small data-i18n="trust.locations">2 sucursales</small></div>
+        <div class="trust-item"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><small data-i18n="trust.walkins">Aceptamos sin cita</small></div>
         <div class="trust-item" data-trust-live></div>
       </div>
     </section>
@@ -247,31 +314,36 @@
     <!-- ================= SERVICIOS ================= -->
     <section class="section section-alt" id="servicios">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head reveal">
           <span class="section-kicker" data-i18n="services.kicker">MENÚ DE SERVICIOS</span>
           <h2 class="section-title" data-i18n="services.title">Servicios que te dejan listo</h2>
           <p class="section-lead" data-i18n="services.lead">Servicios y precios claros para que elijas tu próximo estilo.</p>
         </header>
 
-        <!-- Los servicios se renderizan desde config.js (fallback estático abajo) -->
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-head"><h3>Corte</h3><span class="service-price">$40</span></div>
-            <p class="service-desc">Corte clásico, fade o taper.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-head"><h3>Corte y Barba</h3><span class="service-price">$45</span></div>
-            <p class="service-desc">Corte de cabello y arreglo de barba.</p>
-          </article>
-          <article class="service-card">
-            <div class="service-head"><h3>Corte de Niños</h3><span class="service-price">$35</span></div>
-            <p class="service-desc">Corte para niños.</p>
-          </article>
-          <article class="service-card"><div class="service-head"><h3>Cera</h3><span class="service-price">$10</span></div><p class="service-desc">Servicio de cera.</p></article>
+        <!-- Se renderiza desde config.js (fallback estático abajo) -->
+        <div class="svc-main" id="svcMain">
+          <article class="service-card"><div class="service-head"><h3>Corte</h3><span class="service-price">$40</span></div><p class="service-desc">Corte clásico, fade o taper.</p></article>
+          <article class="service-card"><div class="service-head"><h3>Corte y Barba</h3><span class="service-price">$45</span></div><p class="service-desc">Corte de cabello y arreglo de barba.</p></article>
+          <article class="service-card"><div class="service-head"><h3>Corte de Niños</h3><span class="service-price">$35</span></div><p class="service-desc">Corte para niños.</p></article>
           <article class="service-card service-card--featured"><span class="service-tag">MÁS PEDIDO</span><div class="service-head"><h3>Servicio VIP</h3><span class="service-price">$60</span></div><p class="service-desc">Corte + barba + máscara facial. La experiencia completa.</p></article>
-          <article class="service-card"><div class="service-head"><h3>Masajes</h3><span class="service-price">$5</span></div><p class="service-desc">Servicio de masaje.</p></article>
-          <article class="service-card"><div class="service-head"><h3>Cejas</h3><span class="service-price">$5</span></div><p class="service-desc">Arreglo de cejas.</p></article>
-          <article class="service-card"><div class="service-head"><h3>Máscara Facial</h3><span class="service-price">$15</span></div><p class="service-desc">Tratamiento con máscara facial.</p></article>
+        </div>
+
+        <div class="svc-addons reveal" id="svcAddons">
+          <div class="svc-addons-head">
+            <h3 data-i18n="services.addons.title">Complementos</h3>
+            <p data-i18n="services.addons.lead">Súmalos a tu cita con un toque.</p>
+          </div>
+          <div class="addon-chips" id="addonChips"></div>
+        </div>
+      </div>
+
+      <div class="svc-bar" id="svcBar" hidden>
+        <div class="svc-bar-inner container">
+          <div class="svc-bar-text"><small data-i18n="svc.selected">Tu selección</small><strong id="svcBarText"></strong></div>
+          <button type="button" class="svc-bar-clear" id="svcBarClear" aria-label="Quitar selección" data-i18n-aria="svc.clear"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+          <button type="button" class="btn btn-primary" id="svcBarBtn" data-booking-trigger>
+            <span data-i18n="svc.reserve">Reservar</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -279,117 +351,124 @@
     <!-- ================= GALERÍA ================= -->
     <section class="section" id="galeria">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head reveal">
           <span class="section-kicker" data-i18n="gallery.kicker">GALERÍA</span>
           <h2 class="section-title" data-i18n="gallery.title">Nuestro trabajo habla por sí solo</h2>
           <p class="section-lead" data-i18n="gallery.lead">Cortes, barbas y transformaciones reales hechas en el sillón de Chacabana.</p>
         </header>
 
-        <div class="gallery-grid" id="galleryGrid" aria-label="Galería de trabajos">
+        <div class="gx-filters" id="galFilters" role="group" aria-label="Filtros de galería"><span class="gx-chip skel-chip"></span><span class="gx-chip skel-chip"></span><span class="gx-chip skel-chip"></span><span class="gx-chip skel-chip"></span><span class="gx-chip skel-chip"></span></div>
+
+        <div class="gx-grid" id="galleryGrid" aria-label="Galería de trabajos">
           <!-- Contenido generado desde gallery.json (fallback abajo) -->
-          <figure class="g-item"><img src="images/gallery/thumb/gallery-13.webp" alt="Chacabana Barber Shop" width="1200" height="1600" loading="lazy" decoding="async"></figure>
-          <figure class="g-item"><img src="images/gallery/thumb/gallery-01.webp" alt="Chacabana Barber Shop" width="1200" height="1600" loading="lazy" decoding="async"></figure>
-          <figure class="g-item"><img src="images/gallery/thumb/gallery-02.webp" alt="Chacabana Barber Shop" width="768" height="1024" loading="lazy" decoding="async"></figure>
-          <figure class="g-item"><img src="images/gallery/thumb/gallery-03.webp" alt="Chacabana Barber Shop" width="768" height="1024" loading="lazy" decoding="async"></figure>
-          <figure class="g-item"><img src="images/gallery/thumb/gallery-04.webp" alt="Chacabana Barber Shop" width="768" height="1024" loading="lazy" decoding="async"></figure>
-          <figure class="g-item"><img src="images/gallery/thumb/gallery-05.webp" alt="Chacabana Barber Shop" width="768" height="1024" loading="lazy" decoding="async"></figure>
-          <figure class="g-item"><img src="images/gallery/thumb/gallery-06.webp" alt="Chacabana Barber Shop" width="768" height="1024" loading="lazy" decoding="async"></figure>
-          <figure class="g-item"><img src="images/gallery/thumb/gallery-07.webp" alt="Chacabana Barber Shop" width="1200" height="1600" loading="lazy" decoding="async"></figure>
+          <figure class="gx-item is-feature"><img src="images/gallery/thumb/gallery-13.webp" alt="Chacabana Barber Shop" width="525" height="700" loading="lazy" decoding="async"></figure>
+          <figure class="gx-item"><img src="images/gallery/thumb/gallery-01.webp" alt="Chacabana Barber Shop" width="525" height="700" loading="lazy" decoding="async"></figure>
+          <figure class="gx-item"><img src="images/gallery/thumb/gallery-02.webp" alt="Chacabana Barber Shop" width="525" height="700" loading="lazy" decoding="async"></figure>
+          <figure class="gx-item"><img src="images/gallery/thumb/gallery-03.webp" alt="Chacabana Barber Shop" width="525" height="700" loading="lazy" decoding="async"></figure>
+          <figure class="gx-item"><img src="images/gallery/thumb/gallery-04.webp" alt="Chacabana Barber Shop" width="525" height="700" loading="lazy" decoding="async"></figure>
+          <figure class="gx-item"><img src="images/gallery/thumb/gallery-05.webp" alt="Chacabana Barber Shop" width="525" height="700" loading="lazy" decoding="async"></figure>
         </div>
 
-        <div class="gallery-more">
-          <nav class="gallery-pager" id="galleryPager" aria-label="Galería"></nav>
+        <div class="gx-more">
+          <button type="button" class="btn btn-outline" id="galMore" hidden data-i18n="gallery.more">Ver más</button>
           <p class="gallery-count" id="galleryCount" aria-live="polite"></p>
         </div>
       </div>
     </section>
 
     <!-- ================= SUCURSALES ================= -->
-    <section class="section" id="sucursales">
+    <section class="section section-alt" id="sucursales">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head reveal">
           <span class="section-kicker" data-i18n="branches.kicker">NUESTRAS SUCURSALES</span>
           <h2 class="section-title" data-i18n="branches.title">Elige tu sucursal en San Antonio</h2>
           <p class="section-lead" data-i18n="branches.lead">Dos ubicaciones, el mismo estilo inconfundible. Toca una tarjeta para agendar.</p>
         </header>
 
-        <div class="branches-grid">
-          <!-- Sucursal 1 -->
-          <article class="branch-card" data-branch-id="eisenhauer">
-            <div class="branch-media" style="--img:url('images/eisenhauer.svg')" aria-hidden="true">
-              <span class="branch-badge" data-i18n="branch.badge1">SUCURSAL 1</span>
-            </div>
-            <div class="branch-body">
-              <div class="branch-title-row">
-                <h3 class="branch-name">Eisenhauer Rd</h3>
-                <span class="branch-status" data-status="eisenhauer" aria-live="polite"></span>
-              </div>
-              <p class="branch-address"><span aria-hidden="true">📍</span> 5002 Eisenhauer Rd, San Antonio, TX 78218</p>
-              <ul class="branch-hours">
-                <li><span data-i18n="hours.daily">Todos los días</span><b>8:00 AM – 10:00 PM</b></li>
-              </ul>
-              <div class="branch-actions">
-                <a class="btn btn-outline" href="https://maps.app.goo.gl/Dxy3XJ55s1uHZmcH8" target="_blank" rel="noopener" data-maps-link="eisenhauer">
-                  <span aria-hidden="true">🗺️</span> <span data-i18n="branch.directions">Cómo llegar (Google Maps)</span>
-                </a>
-                <a class="btn btn-outline" href="#" data-phone-link>
-                  <span aria-hidden="true">📞</span> <span data-i18n="branch.call">Llamar</span>
-                </a>
-                <button type="button" class="btn btn-primary" data-booking-trigger data-branch="Eisenhauer Rd">
-                  <span aria-hidden="true">✂️</span> <span data-i18n="branch.book">Agendar en esta Sucursal</span>
-                </button>
-              </div>
-              <p class="branch-social">
-                <a data-instagram-branch="eisenhauer" target="_blank" rel="noopener"></a>
-              </p>
-              <div class="branch-map">
-                <iframe data-map="eisenhauer" title="Mapa Eisenhauer Rd" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-              </div>
-            </div>
-          </article>
-
-          <!-- Sucursal 2 -->
-          <article class="branch-card" data-branch-id="schaefer">
-            <div class="branch-media" style="--img:url('images/schaefer.svg')" aria-hidden="true">
-              <span class="branch-badge" data-i18n="branch.badge2">SUCURSAL 2</span>
-            </div>
-            <div class="branch-body">
-              <div class="branch-title-row">
-                <h3 class="branch-name">Schaefer Rd</h3>
-                <span class="branch-status" data-status="schaefer" aria-live="polite"></span>
-              </div>
-              <p class="branch-address"><span aria-hidden="true">📍</span> 9204 Schaefer Rd, Converse, TX 78109</p>
-              <ul class="branch-hours">
-                <li><span data-i18n="hours.daily">Todos los días</span><b>9:00 AM – 10:00 PM</b></li>
-              </ul>
-              <div class="branch-actions">
-                <a class="btn btn-outline" href="https://maps.app.goo.gl/WspSJKDveiJwfCVL9" target="_blank" rel="noopener" data-maps-link="schaefer">
-                  <span aria-hidden="true">🗺️</span> <span data-i18n="branch.directions">Cómo llegar (Google Maps)</span>
-                </a>
-                <a class="btn btn-outline" href="#" data-phone-link>
-                  <span aria-hidden="true">📞</span> <span data-i18n="branch.call">Llamar</span>
-                </a>
-                <button type="button" class="btn btn-primary" data-booking-trigger data-branch="Schaefer Rd">
-                  <span aria-hidden="true">✂️</span> <span data-i18n="branch.book">Agendar en esta Sucursal</span>
-                </button>
-              </div>
-              <p class="branch-social">
-                <a data-instagram-branch="schaefer" target="_blank" rel="noopener"></a>
-              </p>
-              <p class="branch-social"><a href="/converse">Barber shop in Converse, TX →</a></p>
-              <div class="branch-map">
-                <iframe data-map="schaefer" title="Mapa Schaefer Rd" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-              </div>
-            </div>
-          </article>
+        <div class="loc-tabs" role="tablist" aria-label="Sucursales" data-i18n-aria="branches.tablist">
+          <button type="button" role="tab" id="tab-eisenhauer" class="loc-tab" aria-selected="true" aria-controls="panel-eisenhauer" data-branch-tab="eisenhauer">
+            <span class="loc-tab-dot" data-tab-dot="eisenhauer"></span>
+            <span class="loc-tab-name">Eisenhauer Rd</span>
+            <small data-i18n="branch.badge1">SUCURSAL 1</small>
+          </button>
+          <button type="button" role="tab" id="tab-schaefer" class="loc-tab" aria-selected="false" aria-controls="panel-schaefer" tabindex="-1" data-branch-tab="schaefer">
+            <span class="loc-tab-dot" data-tab-dot="schaefer"></span>
+            <span class="loc-tab-name">Schaefer Rd</span>
+            <small data-i18n="branch.badge2">SUCURSAL 2</small>
+          </button>
         </div>
+
+        <!-- Sucursal 1 -->
+        <article class="loc-panel" role="tabpanel" id="panel-eisenhauer" aria-labelledby="tab-eisenhauer" data-branch-id="eisenhauer">
+          <div class="branch-media" style="--img:url('images/eisenhauer.svg')" aria-hidden="true"></div>
+          <div class="loc-info">
+            <div class="branch-title-row">
+              <h3 class="branch-name">Eisenhauer Rd</h3>
+              <span class="branch-status" data-status="eisenhauer" aria-live="polite"></span>
+            </div>
+            <p class="branch-address"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> 5002 Eisenhauer Rd, San Antonio, TX 78218</p>
+            <ul class="branch-hours">
+              <li><span data-i18n="hours.daily">Todos los días</span><b>8:00 AM – 10:00 PM</b></li>
+            </ul>
+            <div class="branch-actions">
+              <button type="button" class="btn btn-primary" data-booking-trigger data-branch="Eisenhauer Rd">
+                <svg class="ico" aria-hidden="true"><use href="#i-scissors"/></svg> <span data-i18n="branch.book">Agendar en esta Sucursal</span>
+              </button>
+              <a class="btn btn-outline" href="https://maps.app.goo.gl/Dxy3XJ55s1uHZmcH8" target="_blank" rel="noopener" data-maps-link="eisenhauer">
+                <svg class="ico" aria-hidden="true"><use href="#i-nav"/></svg> <span data-i18n="branch.directions">Cómo llegar (Google Maps)</span>
+              </a>
+              <a class="btn btn-outline" href="#" data-phone-link>
+                <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> <span data-i18n="branch.call">Llamar</span>
+              </a>
+            </div>
+            <p class="branch-social">
+              <a data-instagram-branch="eisenhauer" target="_blank" rel="noopener"></a>
+            </p>
+          </div>
+          <div class="branch-map">
+            <iframe data-map="eisenhauer" title="Mapa Eisenhauer Rd" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </article>
+
+        <!-- Sucursal 2 -->
+        <article class="loc-panel" role="tabpanel" id="panel-schaefer" aria-labelledby="tab-schaefer" data-branch-id="schaefer" hidden>
+          <div class="branch-media" style="--img:url('images/schaefer.svg')" aria-hidden="true"></div>
+          <div class="loc-info">
+            <div class="branch-title-row">
+              <h3 class="branch-name">Schaefer Rd</h3>
+              <span class="branch-status" data-status="schaefer" aria-live="polite"></span>
+            </div>
+            <p class="branch-address"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> 9204 Schaefer Rd, Converse, TX 78109</p>
+            <ul class="branch-hours">
+              <li><span data-i18n="hours.daily">Todos los días</span><b>9:00 AM – 10:00 PM</b></li>
+            </ul>
+            <div class="branch-actions">
+              <button type="button" class="btn btn-primary" data-booking-trigger data-branch="Schaefer Rd">
+                <svg class="ico" aria-hidden="true"><use href="#i-scissors"/></svg> <span data-i18n="branch.book">Agendar en esta Sucursal</span>
+              </button>
+              <a class="btn btn-outline" href="https://maps.app.goo.gl/WspSJKDveiJwfCVL9" target="_blank" rel="noopener" data-maps-link="schaefer">
+                <svg class="ico" aria-hidden="true"><use href="#i-nav"/></svg> <span data-i18n="branch.directions">Cómo llegar (Google Maps)</span>
+              </a>
+              <a class="btn btn-outline" href="#" data-phone-link>
+                <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> <span data-i18n="branch.call">Llamar</span>
+              </a>
+            </div>
+            <p class="branch-social">
+              <a data-instagram-branch="schaefer" target="_blank" rel="noopener"></a>
+            </p>
+            <p class="branch-social"><a href="/converse">Barber shop in Converse, TX →</a></p>
+          </div>
+          <div class="branch-map">
+            <iframe data-map="schaefer" title="Mapa Schaefer Rd" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- ================= RESEÑAS DE GOOGLE ================= -->
-    <section class="section section-alt" id="resenas">
+    <section class="section" id="resenas">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head reveal">
           <span class="section-kicker" data-i18n="reviews.kicker">RESEÑAS DE GOOGLE</span>
           <h2 class="section-title" data-i18n="reviews.title">Lo que dicen nuestros clientes</h2>
           <div class="reviews-summary">
@@ -400,19 +479,23 @@
             </div>
           </div>
         </header>
-        <div class="reviews-grid" id="reviewsGrid"></div>
+        <div class="rv-wrap">
+          <button type="button" class="rv-btn rv-prev" id="rvPrev" aria-label="Anterior" data-i18n-aria="lb.prev"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <div class="rv-track" id="reviewsGrid" tabindex="0" role="region" aria-label="Reseñas" data-i18n-aria="reviews.region"></div>
+          <button type="button" class="rv-btn rv-next" id="rvNext" aria-label="Siguiente" data-i18n-aria="lb.next"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
         <div class="gallery-cta">
           <a class="btn btn-outline" href="#" target="_blank" rel="noopener" data-google-reviews>
-            <span aria-hidden="true">★</span> <span data-i18n="reviews.seeAll">Ver todas las reseñas en Google</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-star"/></svg> <span data-i18n="reviews.seeAll">Ver todas las reseñas en Google</span>
           </a>
         </div>
       </div>
     </section>
 
     <!-- ================= PREGUNTAS FRECUENTES ================= -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head reveal">
           <span class="section-kicker" data-i18n="faq.kicker">PREGUNTAS FRECUENTES</span>
           <h2 class="section-title" data-i18n="faq.title">Todo sobre Chacabana Barber Shop</h2>
           <p class="section-lead" data-i18n="faq.lead">Horarios, precios, ubicaciones y servicios antes de venir.</p>
@@ -449,11 +532,12 @@
     <!-- ================= SÍGUENOS / REDES ================= -->
     <section class="section social-section" id="redes">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head reveal">
           <span class="section-kicker" data-i18n="social.kicker">SÍGUENOS</span>
           <h2 class="section-title" data-i18n="social.title">Síguenos en redes</h2>
           <p class="section-lead" data-i18n="social.lead">Mira nuestros cortes más recientes y no te pierdas los diseños nuevos.</p>
         </header>
+        <div class="social-mosaic" id="socialMosaic"></div>
         <div class="social-grid" id="socialGrid"></div>
       </div>
     </section>
@@ -463,15 +547,15 @@
       <div class="container book-inner">
         <div class="book-copy">
           <h2 data-i18n="book.title">¿Listo para tu próximo corte?</h2>
-          <p data-i18n="book.lead">Completa tus datos y envía tu solicitud por WhatsApp. Te responderemos para confirmar disponibilidad.</p>
+          <p data-i18n="book.lead">Elige sucursal, servicio y horario en 3 pasos y envía tu solicitud por WhatsApp. Te responderemos para confirmar disponibilidad.</p>
           <ul class="book-points">
-            <li data-i18n="book.point1">✅ Solicitud rápida por WhatsApp</li>
-            <li data-i18n="book.point2">✅ Elige tu sucursal y servicio</li>
-            <li data-i18n="book.point3">✅ Sin llamadas ni apps complicadas</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="book.point1">Solicitud rápida por WhatsApp</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="book.point2">Elige tu sucursal y servicio</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="book.point3">Sin llamadas ni apps complicadas</span></li>
           </ul>
         </div>
         <button type="button" class="btn btn-primary btn-lg" data-booking-trigger>
-          <span aria-hidden="true">📅</span> <span data-i18n="book.cta">Agendar Cita por WhatsApp</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg> <span data-i18n="book.cta">Agendar Cita por WhatsApp</span>
         </button>
       </div>
     </section>
@@ -481,7 +565,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <span class="brand-text"><strong>CHACABANA</strong><small>BARBER SHOP</small></span>
+        <span class="footer-brandrow"><img class="brand-badge brand-badge--lg" src="images/logo/badge-192.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span class="brand-text"><strong>CHACABANA</strong><small>BARBER SHOP</small></span></span>
         <p data-i18n="footer.tagline">El mejor corte y estilo fresco en San Antonio, TX. Precisión, sabor latino y comodidad.</p>
         <div class="footer-social" data-socials></div>
       </div>
@@ -501,7 +585,7 @@
         <h3 data-i18n="footer.branches">Sucursales</h3>
         <p data-branch-footer="eisenhauer"></p>
         <p data-branch-footer="schaefer"></p>
-        <p class="footer-phone"><a href="#" data-phone-link>📞 <span data-phone-number></span></a></p>
+        <p class="footer-phone"><a href="#" data-phone-link><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> <span data-phone-number></span></a></p>
         <p class="footer-hours" data-i18n="footer.hoursValue">Eisenhauer 8 AM–10 PM · Schaefer 9 AM–10 PM · Todos los días</p>
       </div>
     </div>
@@ -519,68 +603,70 @@
   <!-- ================= BARRA DE ACCIÓN MÓVIL ================= -->
   <nav class="mobile-bar" aria-label="Acciones rápidas">
     <button type="button" class="mobile-bar-btn is-primary" data-booking-trigger>
-      <span aria-hidden="true">📅</span><span data-i18n="bar.book">Agendar</span>
+      <svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="bar.book">Agendar</span>
     </button>
     <a class="mobile-bar-btn" href="#" data-phone-link>
-      <span aria-hidden="true">📞</span><span data-i18n="bar.call">Llamar</span>
+      <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="bar.call">Llamar</span>
     </a>
     <a class="mobile-bar-btn" href="#sucursales">
-      <span aria-hidden="true">📍</span><span data-i18n="bar.directions">Cómo llegar</span>
+      <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="bar.directions">Cómo llegar</span>
     </a>
   </nav>
 
-  <!-- ================= MODAL DE CITAS ================= -->
+  <!-- ================= MODAL DE CITAS (3 pasos) ================= -->
   <div class="modal-overlay" id="bookingModal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar" data-i18n-aria="lb.close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
       <h3 id="bookingTitle" data-i18n="form.title">Agenda tu cita</h3>
-      <p class="modal-sub" data-i18n="form.sub">Completa los datos y te llevamos a WhatsApp con tu mensaje listo.</p>
+
+      <ol class="wiz-steps" id="wizSteps" aria-label="Pasos">
+        <li data-step-ind="1"><b>1</b><span data-i18n="wiz.s1">Sucursal</span></li>
+        <li data-step-ind="2"><b>2</b><span data-i18n="wiz.s2">Servicio</span></li>
+        <li data-step-ind="3"><b>3</b><span data-i18n="wiz.s3">Fecha y hora</span></li>
+      </ol>
 
       <form id="bookingForm" novalidate>
-        <div class="field">
-          <label for="f-name" data-i18n="form.name">Nombre del Cliente</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required data-i18n-ph="form.name.ph" placeholder="Tu nombre" />
-        </div>
+        <section class="wiz-pane" data-step="1">
+          <p class="wiz-q" data-i18n="wiz.q1">¿Dónde te cortamos?</p>
+          <div class="pick-branches" id="pickBranches" role="radiogroup" aria-labelledby="bookingTitle"></div>
+        </section>
 
-        <div class="field-row">
-          <div class="field">
-            <label for="f-branch" data-i18n="form.branch">Sucursal</label>
-            <select id="f-branch" name="branch" required>
-              <option value="Eisenhauer Rd">Eisenhauer Rd</option>
-              <option value="Schaefer Rd">Schaefer Rd</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-service" data-i18n="form.service">Servicio</label>
-            <select id="f-service" name="service" required></select>
-          </div>
-        </div>
+        <section class="wiz-pane" data-step="2" hidden>
+          <p class="wiz-q" data-i18n="wiz.q2">¿Qué servicio quieres?</p>
+          <div class="pick-services" id="pickServices" role="radiogroup" aria-labelledby="bookingTitle"></div>
+          <p class="wiz-sub" data-i18n="wiz.addons">Complementos (opcional)</p>
+          <div class="addon-chips" id="pickAddons"></div>
+        </section>
 
-        <div class="field-row">
+        <section class="wiz-pane" data-step="3" hidden>
           <div class="field">
-            <label for="f-date" data-i18n="form.date">Fecha deseada</label>
-            <input id="f-date" name="date" type="date" required />
+            <label for="f-name" data-i18n="form.name">Nombre del Cliente</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required data-i18n-ph="form.name.ph" placeholder="Tu nombre" />
           </div>
+          <p class="wiz-sub" id="dayLabel" data-i18n="wiz.day">Día</p>
+          <div class="day-chips" id="dayChips" role="radiogroup" aria-labelledby="dayLabel"></div>
+          <p class="wiz-sub" id="timeLabel" data-i18n="wiz.time">Hora</p>
+          <div class="time-chips" id="timeChips" role="radiogroup" aria-labelledby="timeLabel"></div>
           <div class="field">
-            <label for="f-time" data-i18n="form.time">Hora aproximada</label>
-            <input id="f-time" name="time" type="time" required />
+            <label for="f-notes" data-i18n="form.notes">Notas / Comentarios <small data-i18n="form.optional">(opcional)</small></label>
+            <textarea id="f-notes" name="notes" rows="2" data-i18n-ph="form.notes.ph" placeholder="Ej. referencia de diseño, alergias, etc."></textarea>
           </div>
-        </div>
+          <div class="wiz-summary" id="wizSummary" aria-live="polite"></div>
+        </section>
 
-        <div class="field">
-          <label for="f-notes" data-i18n="form.notes">Notas / Comentarios <small data-i18n="form.optional">(opcional)</small></label>
-          <textarea id="f-notes" name="notes" rows="3" data-i18n-ph="form.notes.ph" placeholder="Ej. referencia de diseño, alergias, etc."></textarea>
+        <div class="wiz-nav">
+          <button type="button" class="btn btn-ghost" id="wizBack" hidden><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg> <span data-i18n="wiz.back">Atrás</span></button>
+          <button type="button" class="btn btn-primary" id="wizNext"><span data-i18n="wiz.next">Continuar</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="submit" class="btn btn-primary" id="wizSubmit" hidden><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="form.submit">Enviar solicitud a WhatsApp</span></button>
         </div>
-
-        <button type="submit" class="btn btn-primary btn-block">
-          <span aria-hidden="true">✅</span> <span data-i18n="form.submit">Confirmar y Enviar a WhatsApp</span>
-        </button>
-        <p class="form-hint" role="alert" data-i18n="form.hint">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        <p class="form-hint" role="alert" id="formHint"></p>
       </form>
     </div>
   </div>
 
-  <script src="config.js?v=14" defer></script>
-  <script src="app.js?v=14" defer></script>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js?v=16" defer></script>
+  <script src="app.js?v=16" defer></script>
 </body>
 </html>
